@@ -1,0 +1,558 @@
+/* ==========================================================================
+   Exploration HUD & Fishing HUD Styles
+   Target: >85% viewport unobstructed during Exploration; crisp telemetry in Fishing
+   ========================================================================== */
+
+.hud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-hud);
+}
+
+/* ---------- Exploration Top-Left Pill ---------- */
+.hud-top-left {
+  position: absolute;
+  top: var(--safe-margin);
+  left: var(--safe-margin);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: min(390px, 44vw);
+}
+
+.hud-player-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  pointer-events: auto;
+}
+
+.hud-level-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(145deg, #214062, #14273d);
+  border: 1px solid var(--border-brass);
+  font-family: var(--font-display);
+}
+
+.hud-level-num {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent-gold);
+  line-height: 1;
+}
+
+.hud-level-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-secondary-light);
+}
+
+.hud-location-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hud-location-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hud-location-name {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary-light);
+}
+
+.hud-title-chip {
+  font-size: var(--text-xs);
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.hud-exp-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.hud-exp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-secondary), var(--accent-gold));
+  border-radius: var(--radius-pill);
+  transition: width 280ms var(--ease-out);
+}
+
+.hud-env-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hud-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-dark);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-glass);
+  font-size: var(--text-xs);
+  color: var(--text-secondary-light);
+  white-space: nowrap;
+}
+
+/* ---------- Exploration Top-Right Cluster ---------- */
+.hud-top-right {
+  position: absolute;
+  top: var(--safe-margin);
+  right: var(--safe-margin);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: min(580px, 48vw);
+}
+
+.hud-currency-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.hud-jpy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-dark);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-brass-soft);
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--accent-gold);
+  box-shadow: var(--shadow-hud);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hud-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+
+.hud-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-glass-dark);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary-light);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.hud-icon-btn:hover:not(:disabled) {
+  background: var(--bg-navy-elevated);
+  border-color: var(--border-brass);
+  transform: translateY(-1px);
+}
+
+.hud-icon-btn:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
+.hud-quest-card {
+  padding: 9px 13px;
+  max-width: 310px;
+  pointer-events: auto;
+}
+
+.hud-quest-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--accent-gold);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.hud-quest-title {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary-light);
+}
+
+.hud-quest-progress {
+  font-size: var(--text-xs);
+  color: var(--text-secondary-light);
+  margin-top: 2px;
+}
+
+/* ---------- Bottom Contextual Prompt & Control Hints ---------- */
+.hud-bottom-center {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(20px, 3vh, 34px);
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: min(680px, 92vw);
+}
+
+.hud-interact-prompt {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-darker);
+  border: 1px solid var(--border-brass);
+  color: var(--text-primary-light);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  box-shadow: var(--shadow-hud);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: fwPopIn var(--transition-fast) forwards;
+}
+
+.hud-controls-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 30, 48, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: var(--text-xs);
+  color: var(--text-secondary-light);
+}
+
+.hud-control-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ---------- Fishing HUD (Active Mode) ---------- */
+.fishing-hud-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-fishing-hud);
+}
+
+/* Phase & Bite Banner (top-center, clear of player & water splash) */
+.fishing-phase-banner {
+  position: absolute;
+  top: clamp(72px, 11vh, 110px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-darker);
+  border: 1px solid var(--border-brass-soft);
+  box-shadow: var(--shadow-hud);
+  min-width: 240px;
+  max-width: min(640px, 90vw);
+  text-align: center;
+}
+
+.fishing-phase-banner.is-bite {
+  border-color: var(--accent-gold);
+  background: rgba(176, 46, 36, 0.9);
+  animation: fwBiteBounce 460ms ease-in-out infinite;
+}
+
+.fishing-phase-title {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--text-primary-light);
+}
+
+.fishing-hook-window-track {
+  width: 190px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+
+.fishing-hook-window-fill {
+  height: 100%;
+  background: var(--accent-gold);
+  transition: width 50ms linear;
+}
+
+/* Cast Charge Bar (bottom-center above hints) */
+.fishing-cast-charge {
+  position: absolute;
+  bottom: clamp(86px, 12vh, 120px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, 76vw);
+  padding: 10px 14px;
+}
+
+.fishing-cast-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  margin-bottom: 6px;
+  color: var(--text-secondary-light);
+}
+
+.fishing-cast-track {
+  position: relative;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.fishing-cast-sweetspot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 82%;
+  width: 14%;
+  background: rgba(229, 169, 60, 0.35);
+  border-left: 1px dashed var(--accent-gold);
+  border-right: 1px dashed var(--accent-gold);
+}
+
+.fishing-cast-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-secondary), var(--accent-gold), var(--accent-primary));
+  border-radius: var(--radius-pill);
+}
+
+/* Bottom-Left Tackle & Technique Card */
+.fishing-tackle-card {
+  position: absolute;
+  left: var(--safe-margin);
+  bottom: clamp(74px, 10vh, 108px);
+  width: min(300px, 34vw);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.fishing-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent-gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fishing-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  font-size: var(--text-xs);
+}
+
+.fishing-stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.fishing-stat-label {
+  color: var(--text-secondary-light);
+  font-size: 11px;
+}
+
+.fishing-stat-value {
+  font-weight: 600;
+  color: var(--text-primary-light);
+}
+
+.fishing-durability-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.mini-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--text-secondary-light);
+}
+
+.mini-meter-bar {
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.mini-meter-fill {
+  height: 100%;
+  background: var(--status-safe);
+  transition: width 160ms linear, background-color 160ms ease;
+}
+
+/* Bottom-Right Tension, Drag & Fish Stamina Panel */
+.fishing-fight-card {
+  position: absolute;
+  right: var(--safe-margin);
+  bottom: clamp(74px, 10vh, 108px);
+  width: min(330px, 36vw);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.fishing-fight-card.is-danger {
+  border-color: var(--status-danger);
+  animation: fwTensionPulse 900ms ease-in-out infinite;
+}
+
+.gauge-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gauge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--text-xs);
+}
+
+.gauge-label {
+  font-weight: 600;
+  color: var(--text-secondary-light);
+}
+
+.gauge-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.gauge-track {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: width 80ms linear, background-color 140ms ease;
+}
+
+.gauge-fill-safe { background: var(--status-safe); }
+.gauge-fill-warn { background: var(--status-warn); }
+.gauge-fill-danger { background: var(--status-danger); }
+.gauge-fill-stamina { background: linear-gradient(90deg, #3b82f6, #2e9e9b); }
+
+.fishing-drag-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.fishing-drag-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.fishing-drag-controls .fw-btn {
+  white-space: nowrap;
+  padding: 5px 9px;
+}
+
+.fishing-warning-pill {
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(229, 72, 77, 0.22);
+  border: 1px solid var(--status-danger);
+  color: #ffd6d7;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: center;
+}
+
+.fishing-action-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Responsive safeguard for 1280x720 */
+@media (max-width: 1360px) {
+  .fishing-tackle-card,
+  .fishing-fight-card {
+    width: 300px;
+    padding: 10px 12px;
+  }
+  .hud-quest-card {
+    max-width: 260px;
+  }
+}

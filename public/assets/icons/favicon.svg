@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0f4c81"/>
+    </linearGradient>
+    <linearGradient id="fishGrad" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#seaGrad)" stroke="#fef3c7" stroke-width="2.5"/>
+  <path d="M8 42 Q20 37 32 42 T56 42 L56 54 Q32 62 8 54 Z" fill="#0c3a66" opacity="0.55"/>
+  <path d="M16 30 C24 19 38 19 46 28 C38 37 24 37 16 30 Z" fill="url(#fishGrad)"/>
+  <polygon points="45,28 55,21 53,28 55,35" fill="#fb923c"/>
+  <polygon points="29,21 35,14 37,21" fill="#fde68a"/>
+  <circle cx="22" cy="28" r="2.2" fill="#0f172a"/>
+  <circle cx="21.4" cy="27.4" r="0.8" fill="#ffffff"/>
+  <path d="M14 14 Q20 22 16 30" fill="none" stroke="#fef3c7" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
